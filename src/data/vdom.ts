@@ -89,24 +89,24 @@ const getState = <T>(
 	if (version === null) {
 		return content(
 			`${getOrSet(
-				'window.IRF.vdom',
+				'window.IRF2.vdom',
 				name,
-				`(${statePromise.toString()})(window.IRF.dom.${name},'${className}',${transformer.toString()})`,
+				`(${statePromise.toString()})(window.IRF2.dom.${name},'${className}',${transformer.toString()})`,
 			)}\n${page.toString()}\n${unwrapProp.toString()}`,
 		);
 	} else {
 		return content(
 			`${getOrSetWithOverrideVersion(
-				'window.IRF.vdom',
+				'window.IRF2.vdom',
 				name,
-				`(${statePromise.toString()})(window.IRF.dom.${name},'${className}',${transformer.toString()})`,
+				`(${statePromise.toString()})(window.IRF2.dom.${name},'${className}',${transformer.toString()})`,
 				version,
 			)}\n${page.toString()}\n${unwrapProp.toString()}`,
 		);
 	}
 };
 
-content(getOrSet('window.IRF', 'vdom', '{}'));
+content(getOrSet('window.IRF2', 'vdom', '{}'));
 export const container: Promise<{
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	state: any;

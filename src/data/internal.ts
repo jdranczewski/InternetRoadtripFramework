@@ -25,7 +25,7 @@ function initialize(irf) {
 		set(irf.internal.ui, 'panelPath', document.createElementNS('http://www.w3.org/2000/svg', 'path'));
 	}
 
-	const randomElem = () => document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
+	const randomElem = () => document.createElement('irf2-' + Math.random().toString(36).slice(2, 8));
 	if (irf.internal.ui.panel.host === undefined) set(irf.internal.ui.panel, 'host', randomElem());
 	if (irf.internal.ui.panel.shadowRoot === undefined) {
 		set(irf.internal.ui.panel, 'shadowRoot', irf.internal.ui.panel.host.attachShadow({ mode: 'open' }));
@@ -60,15 +60,15 @@ function initialize(irf) {
 	if (irf.internal.ui.panel.createFooter === undefined) set(irf.internal.ui.panel, 'createFooter', () => {});
 }
 
-content(`(${initialize.toString()})(${getOrSet('window', 'IRF', '{}')});`);
+content(`(${initialize.toString()})(${getOrSet('window', 'IRF2', '{}')});`);
 
 export const flags = {
 	get refreshOnStateChange() {
-		return content('window.IRF.internal.flags.refreshOnStateChange;');
+		return content('window.IRF2.internal.flags.refreshOnStateChange;');
 	},
 	set refreshOnStateChange(value: boolean) {
 		content(
-			`Object.defineProperty(window.IRF.internal.flags,'refreshOnStateChange',{configurable:!0,enumerable:!1,writable:!1,value:${value}});`,
+			`Object.defineProperty(window.IRF2.internal.flags,'refreshOnStateChange',{configurable:!0,enumerable:!1,writable:!1,value:${value}});`,
 		);
 	},
 };
@@ -108,102 +108,102 @@ export const ui: {
 	};
 } = {
 	get globalStyles() {
-		return content('window.IRF.internal.ui.globalStyles;');
+		return content('window.IRF2.internal.ui.globalStyles;');
 	},
 	get moduleStyles() {
-		return content('window.IRF.internal.ui.moduleStyles;');
+		return content('window.IRF2.internal.ui.moduleStyles;');
 	},
 	get panelButton() {
-		return content('window.IRF.internal.ui.panelButton;');
+		return content('window.IRF2.internal.ui.panelButton;');
 	},
 	get panelIcon() {
-		return content('window.IRF.internal.ui.panelIcon;');
+		return content('window.IRF2.internal.ui.panelIcon;');
 	},
 	get panelPath() {
-		return content('window.IRF.internal.ui.panelPath;');
+		return content('window.IRF2.internal.ui.panelPath;');
 	},
 	panel: {
 		get host() {
-			return content('window.IRF.internal.ui.panel.host;');
+			return content('window.IRF2.internal.ui.panel.host;');
 		},
 		get shadowRoot() {
-			return content('window.IRF.internal.ui.panel.shadowRoot;');
+			return content('window.IRF2.internal.ui.panel.shadowRoot;');
 		},
 		get wrapper() {
-			return content('window.IRF.internal.ui.panel.wrapper;');
+			return content('window.IRF2.internal.ui.panel.wrapper;');
 		},
 		get body() {
-			return content('window.IRF.internal.ui.panel.body;');
+			return content('window.IRF2.internal.ui.panel.body;');
 		},
 		get styles() {
-			return content('window.IRF.internal.ui.panel.styles;');
+			return content('window.IRF2.internal.ui.panel.styles;');
 		},
 		get dragging() {
-			return content('window.IRF.internal.ui.panel.dragging;');
+			return content('window.IRF2.internal.ui.panel.dragging;');
 		},
 		get drag() {
-			return content('window.IRF.internal.ui.panel.drag;');
+			return content('window.IRF2.internal.ui.panel.drag;');
 		},
 		setDrag(value: string) {
 			content(
-				`window.IRF.internal.ui.panel.wrapper.removeEventListener('mousedown',window.IRF.internal.ui.panel.drag);Object.defineProperty(window.IRF.internal.ui.panel,'drag',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});window.IRF.internal.ui.panel.wrapper.addEventListener('mousedown',window.IRF.internal.ui.panel.drag);`,
+				`window.IRF2.internal.ui.panel.wrapper.removeEventListener('mousedown',window.IRF2.internal.ui.panel.drag);Object.defineProperty(window.IRF2.internal.ui.panel,'drag',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});window.IRF2.internal.ui.panel.wrapper.addEventListener('mousedown',window.IRF2.internal.ui.panel.drag);`,
 			);
 		},
 		get show() {
-			return content('window.IRF.internal.ui.panel.show;');
+			return content('window.IRF2.internal.ui.panel.show;');
 		},
 		setShow(value: string) {
 			content(
-				`window.IRF.internal.ui.panelButton.removeEventListener('click',window.IRF.internal.ui.panel.show);Object.defineProperty(window.IRF.internal.ui.panel,'show',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});window.IRF.internal.ui.panelButton.addEventListener('click',window.IRF.internal.ui.panel.show);`,
+				`window.IRF2.internal.ui.panelButton.removeEventListener('click',window.IRF2.internal.ui.panel.show);Object.defineProperty(window.IRF2.internal.ui.panel,'show',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});window.IRF2.internal.ui.panelButton.addEventListener('click',window.IRF2.internal.ui.panel.show);`,
 			);
 		},
 		get hide() {
-			return content('window.IRF.internal.ui.panel.hide;');
+			return content('window.IRF2.internal.ui.panel.hide;');
 		},
 		setHide(value: string) {
 			content(
-				`Object.defineProperty(window.IRF.internal.ui.panel,'hide',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
+				`Object.defineProperty(window.IRF2.internal.ui.panel,'hide',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
 			);
 		},
 		get createTabs() {
-			return content('window.IRF.internal.ui.panel.createTabs;');
+			return content('window.IRF2.internal.ui.panel.createTabs;');
 		},
 		setCreateTabs(value: string) {
 			content(
-				`Object.defineProperty(window.IRF.internal.ui.panel,'createTabs',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
+				`Object.defineProperty(window.IRF2.internal.ui.panel,'createTabs',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
 			);
 		},
 		get tabMeta() {
-			return content('window.IRF.internal.ui.panel.tabMeta;');
+			return content('window.IRF2.internal.ui.panel.tabMeta;');
 		},
 		container: {
 			get host() {
-				return content('window.IRF.internal.ui.panel.container.host;');
+				return content('window.IRF2.internal.ui.panel.container.host;');
 			},
 			get shadowRoot() {
-				return content('window.IRF.internal.ui.panel.container.shadowRoot;');
+				return content('window.IRF2.internal.ui.panel.container.shadowRoot;');
 			},
 			get styles() {
-				return content('window.IRF.internal.ui.panel.container.styles;');
+				return content('window.IRF2.internal.ui.panel.container.styles;');
 			},
 			get createContainer() {
-				return content('window.IRF.internal.ui.panel.container.createContainer;');
+				return content('window.IRF2.internal.ui.panel.container.createContainer;');
 			},
 			setCreateContainer(value: string) {
 				content(
-					`Object.defineProperty(window.IRF.internal.ui.panel.container,'createContainer',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
+					`Object.defineProperty(window.IRF2.internal.ui.panel.container,'createContainer',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
 				);
 			},
 		},
 		get footer() {
-			return content('window.IRF.internal.ui.panel.footer;');
+			return content('window.IRF2.internal.ui.panel.footer;');
 		},
 		get createFooter() {
-			return content('window.IRF.internal.ui.panel.createFooter;');
+			return content('window.IRF2.internal.ui.panel.createFooter;');
 		},
 		setCreateFooter(value: string) {
 			content(
-				`Object.defineProperty(window.IRF.internal.ui.panel,'createFooter',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
+				`Object.defineProperty(window.IRF2.internal.ui.panel,'createFooter',{configurable:!0,enumerable:!1,writable:!1,value:${value.toString()}});`,
 			);
 		},
 	},

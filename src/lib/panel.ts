@@ -63,22 +63,22 @@ function createPanel() {
 
 	// function (downEvent: MouseEvent) {
 	// 	const onMouseMove = (moveEvent: MouseEvent) => {
-	// 		if (!window.IRF.internal.ui.panel.dragging) return;
-	// 		const { x, y } = window.IRF.internal.ui.panel.dragging;
+	// 		if (!window.IRF2.internal.ui.panel.dragging) return;
+	// 		const { x, y } = window.IRF2.internal.ui.panel.dragging;
 	// 		const { clientX, clientY } = moveEvent;
 	// 		const position = { top: 'auto', left: 'auto', right: 'auto', bottom: 'auto' };
 	// 		const { clientWidth, clientHeight } = document.documentElement;
-	// 		const width = window.IRF.internal.ui.panel.wrapper.offsetWidth;
-	// 		const height = window.IRF.internal.ui.panel.wrapper.offsetHeight;
+	// 		const width = window.IRF2.internal.ui.panel.wrapper.offsetWidth;
+	// 		const height = window.IRF2.internal.ui.panel.wrapper.offsetHeight;
 	// 		const left = Math.min(clientWidth - width, Math.max(0, clientX - x));
 	// 		const top = Math.min(clientHeight - height, Math.max(0, clientY - y));
 	// 		position.left = left + 'px';
 	// 		position.top = top + 'px';
-	// 		Object.assign(window.IRF.internal.ui.panel.wrapper.style, position);
+	// 		Object.assign(window.IRF2.internal.ui.panel.wrapper.style, position);
 	// 	};
 
 	// 	const onMouseUp = () => {
-	// 		Object.defineProperty(window.IRF.internal.ui.panel, 'dragging', {
+	// 		Object.defineProperty(window.IRF2.internal.ui.panel, 'dragging', {
 	// 			configurable: !0,
 	// 			enumerable: !1,
 	// 			writable: !1,
@@ -86,62 +86,62 @@ function createPanel() {
 	// 		});
 	// 		document.removeEventListener('mousemove', onMouseMove);
 	// 		document.removeEventListener('mouseup', onMouseUp);
-	// 		window.IRF.internal.ui.panel.wrapper.classList.remove(panelStyles['grabbing']);
+	// 		window.IRF2.internal.ui.panel.wrapper.classList.remove(panelStyles['grabbing']);
 	// 	};
 
 	// 	downEvent.preventDefault();
 	// 	downEvent.stopPropagation();
-	// 	const { x, y } = window.IRF.internal.ui.panel.wrapper.getBoundingClientRect();
+	// 	const { x, y } = window.IRF2.internal.ui.panel.wrapper.getBoundingClientRect();
 	// 	const { clientX, clientY } = downEvent;
-	// 	Object.defineProperty(window.IRF.internal.ui.panel, 'dragging', {
+	// 	Object.defineProperty(window.IRF2.internal.ui.panel, 'dragging', {
 	// 		configurable: !0,
 	// 		enumerable: !1,
 	// 		writable: !1,
 	// 		value: { x: clientX - x, y: clientY - y },
 	// 	});
-	// 	window.IRF.internal.ui.panel.wrapper.classList.add(panelStyles['grabbing']);
+	// 	window.IRF2.internal.ui.panel.wrapper.classList.add(panelStyles['grabbing']);
 	// 	document.addEventListener('mousemove', onMouseMove);
 	// 	document.addEventListener('mouseup', onMouseUp);
 	// };
 	ui.panel.setDrag(
-		`function(e){let n=e=>{if(!window.IRF.internal.ui.panel.dragging)return;let{x:n,y:a}=window.IRF.internal.ui.panel.dragging,{clientX:t,clientY:r}=e,i={top:"auto",left:"auto",right:"auto",bottom:"auto"},{clientWidth:l,clientHeight:p}=document.documentElement,u=window.IRF.internal.ui.panel.wrapper.offsetWidth,o=window.IRF.internal.ui.panel.wrapper.offsetHeight;i.left=Math.min(l-u,Math.max(0,t-n))+"px",i.top=Math.min(p-o,Math.max(0,r-a))+"px",Object.assign(window.IRF.internal.ui.panel.wrapper.style,i)},a=()=>{Object.defineProperty(window.IRF.internal.ui.panel,"dragging",{configurable:!0,enumerable:!1,writable:!1,value:null}),document.removeEventListener("mousemove",n),document.removeEventListener("mouseup",a),window.IRF.internal.ui.panel.wrapper.classList.remove('${panelStyles['grabbing']}')};e.preventDefault(),e.stopPropagation();let{x:t,y:r}=window.IRF.internal.ui.panel.wrapper.getBoundingClientRect(),{clientX:i,clientY:l}=e;Object.defineProperty(window.IRF.internal.ui.panel,"dragging",{configurable:!0,enumerable:!1,writable:!1,value:{x:i-t,y:l-r}}),window.IRF.internal.ui.panel.wrapper.classList.add('${panelStyles['grabbing']}'),document.addEventListener("mousemove",n),document.addEventListener("mouseup",a)}`,
+		`function(e){let n=e=>{if(!window.IRF2.internal.ui.panel.dragging)return;let{x:n,y:a}=window.IRF2.internal.ui.panel.dragging,{clientX:t,clientY:r}=e,i={top:"auto",left:"auto",right:"auto",bottom:"auto"},{clientWidth:l,clientHeight:p}=document.documentElement,u=window.IRF2.internal.ui.panel.wrapper.offsetWidth,o=window.IRF2.internal.ui.panel.wrapper.offsetHeight;i.left=Math.min(l-u,Math.max(0,t-n))+"px",i.top=Math.min(p-o,Math.max(0,r-a))+"px",Object.assign(window.IRF2.internal.ui.panel.wrapper.style,i)},a=()=>{Object.defineProperty(window.IRF2.internal.ui.panel,"dragging",{configurable:!0,enumerable:!1,writable:!1,value:null}),document.removeEventListener("mousemove",n),document.removeEventListener("mouseup",a),window.IRF2.internal.ui.panel.wrapper.classList.remove('${panelStyles['grabbing']}')};e.preventDefault(),e.stopPropagation();let{x:t,y:r}=window.IRF2.internal.ui.panel.wrapper.getBoundingClientRect(),{clientX:i,clientY:l}=e;Object.defineProperty(window.IRF2.internal.ui.panel,"dragging",{configurable:!0,enumerable:!1,writable:!1,value:{x:i-t,y:l-r}}),window.IRF2.internal.ui.panel.wrapper.classList.add('${panelStyles['grabbing']}'),document.addEventListener("mousemove",n),document.addEventListener("mouseup",a)}`,
 	);
 
 	// async function () {
-	// 	const container = await window.IRF.dom.container;
-	// 	const shouldCreateTabs = !container.contains(window.IRF.internal.ui.panel.host);
-	// 	container.append(window.IRF.internal.ui.panel.host);
-	// 	const { width, height } = window.IRF.internal.ui.panel.body.getBoundingClientRect();
+	// 	const container = await window.IRF2.dom.container;
+	// 	const shouldCreateTabs = !container.contains(window.IRF2.internal.ui.panel.host);
+	// 	container.append(window.IRF2.internal.ui.panel.host);
+	// 	const { width, height } = window.IRF2.internal.ui.panel.body.getBoundingClientRect();
 	// 	const x = window.innerWidth / 2 - width / 2;
 	// 	const y = window.innerHeight / 2 - height / 2;
-	// 	window.IRF.internal.ui.panel.wrapper.style.inset = `${y}px auto auto ${x}px`;
+	// 	window.IRF2.internal.ui.panel.wrapper.style.inset = `${y}px auto auto ${x}px`;
 	// 	if (shouldCreateTabs) {
-	//		window.IRF.internal.ui.panel.container.createContainer(containerStyles);
-	//		window.IRF.internal.ui.panel.createFooter(panelStyles);
-	// 		window.IRF.internal.ui.panel.createTabs(panelStyles);
+	//		window.IRF2.internal.ui.panel.container.createContainer(containerStyles);
+	//		window.IRF2.internal.ui.panel.createFooter(panelStyles);
+	// 		window.IRF2.internal.ui.panel.createTabs(panelStyles);
 	// 	}
 	// };
 	ui.panel.setShow(
-		`async function(){let n=await window.IRF.dom.container,e=!n.contains(window.IRF.internal.ui.panel.host);n.append(window.IRF.internal.ui.panel.host);let{width:t,height:a}=window.IRF.internal.ui.panel.body.getBoundingClientRect(),i=window.innerWidth/2-t/2,l=window.innerHeight/2-a/2;window.IRF.internal.ui.panel.wrapper.style.inset=l+'px auto auto '+i+'px',e&&(window.IRF.internal.ui.panel.container.createContainer(${JSON.stringify(containerStyles)}),window.IRF.internal.ui.panel.createFooter(${JSON.stringify(panelStyles)}),window.IRF.internal.ui.panel.createTabs(${JSON.stringify(panelStyles)}))}`,
+		`async function(){let n=await window.IRF2.dom.container,e=!n.contains(window.IRF2.internal.ui.panel.host);n.append(window.IRF2.internal.ui.panel.host);let{width:t,height:a}=window.IRF2.internal.ui.panel.body.getBoundingClientRect(),i=window.innerWidth/2-t/2,l=window.innerHeight/2-a/2;window.IRF2.internal.ui.panel.wrapper.style.inset=l+'px auto auto '+i+'px',e&&(window.IRF2.internal.ui.panel.container.createContainer(${JSON.stringify(containerStyles)}),window.IRF2.internal.ui.panel.createFooter(${JSON.stringify(panelStyles)}),window.IRF2.internal.ui.panel.createTabs(${JSON.stringify(panelStyles)}))}`,
 	);
 
 	// function () {
-	// 	window.IRF.internal.ui.panel.container.shadowRoot.innerHTML = '';
-	// 	window.IRF.internal.ui.panel.footer.innerHTML = '';
-	// 	window.IRF.internal.ui.panel.body.innerHTML = '';
-	// 	window.IRF.internal.ui.panel.body.append(window.IRF.internal.ui.panel.container.host);
-	// 	window.IRF.internal.ui.panel.body.append(window.IRF.internal.ui.panel.footer);
-	// 	window.IRF.internal.ui.panel.host.remove();
+	// 	window.IRF2.internal.ui.panel.container.shadowRoot.innerHTML = '';
+	// 	window.IRF2.internal.ui.panel.footer.innerHTML = '';
+	// 	window.IRF2.internal.ui.panel.body.innerHTML = '';
+	// 	window.IRF2.internal.ui.panel.body.append(window.IRF2.internal.ui.panel.container.host);
+	// 	window.IRF2.internal.ui.panel.body.append(window.IRF2.internal.ui.panel.footer);
+	// 	window.IRF2.internal.ui.panel.host.remove();
 	// };
 	ui.panel.setHide(
-		'function(){window.IRF.internal.ui.panel.container.shadowRoot.innerHTML="",window.IRF.internal.ui.panel.footer.innerHTML="",window.IRF.internal.ui.panel.body.innerHTML="",window.IRF.internal.ui.panel.body.append(window.IRF.internal.ui.panel.container.host),window.IRF.internal.ui.panel.body.append(window.IRF.internal.ui.panel.footer),window.IRF.internal.ui.panel.host.remove()}',
+		'function(){window.IRF2.internal.ui.panel.container.shadowRoot.innerHTML="",window.IRF2.internal.ui.panel.footer.innerHTML="",window.IRF2.internal.ui.panel.body.innerHTML="",window.IRF2.internal.ui.panel.body.append(window.IRF2.internal.ui.panel.container.host),window.IRF2.internal.ui.panel.body.append(window.IRF2.internal.ui.panel.footer),window.IRF2.internal.ui.panel.host.remove()}',
 	);
 }
 
 function createTabs(styles: { [key: string]: string }) {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const panel = ((window as any).IRF.internal.ui as typeof ui).panel;
-	const header = document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
+	const panel = ((window as any).IRF2.internal.ui as typeof ui).panel;
+	const header = document.createElement('irf2-' + Math.random().toString(36).slice(2, 8));
 	header.classList.add(styles['header']);
 
 	const chevronIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -173,7 +173,7 @@ function createTabs(styles: { [key: string]: string }) {
 	const leftButton = document.createElement('button');
 	leftButton.classList.add(styles['tabs-left']);
 	leftButton.appendChild(chevronIcon);
-	const tabs = document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
+	const tabs = document.createElement('irf2-' + Math.random().toString(36).slice(2, 8));
 	tabs.classList.add(styles['tabs']);
 	const rightButton = document.createElement('button');
 	rightButton.classList.add(styles['tabs-right']);
@@ -198,7 +198,7 @@ function createTabs(styles: { [key: string]: string }) {
 	header.append(closeButton);
 
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const puzzleIcon = ((window as any).IRF.internal.ui as typeof ui).panelIcon.cloneNode(true) as SVGSVGElement;
+	const puzzleIcon = ((window as any).IRF2.internal.ui as typeof ui).panelIcon.cloneNode(true) as SVGSVGElement;
 	puzzleIcon.setAttribute('class', `${styles['header-icon']} ${styles['puzzle-icon']}`);
 	header.appendChild(puzzleIcon);
 
@@ -278,9 +278,9 @@ function createTabs(styles: { [key: string]: string }) {
 
 function createContainer(styles: { [key: string]: string }) {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const panel = ((window as any).IRF.internal.ui as typeof ui).panel;
+	const panel = ((window as any).IRF2.internal.ui as typeof ui).panel;
 
-	const container = document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
+	const container = document.createElement('irf2-' + Math.random().toString(36).slice(2, 8));
 	container.classList.add(styles['container']);
 	panel.container.shadowRoot.append(container);
 
@@ -292,7 +292,7 @@ function createContainer(styles: { [key: string]: string }) {
 
 function createFooter(styles: { [key: string]: string }) {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const panel = ((window as any).IRF.internal.ui as typeof ui).panel;
+	const panel = ((window as any).IRF2.internal.ui as typeof ui).panel;
 
 	const tabInfo = document.createElement('span');
 	tabInfo.classList.add(styles['footer-left']);
@@ -336,7 +336,7 @@ function createTabForGlobal(
 	options?: { tabName?: string; className?: string; style?: string },
 ) {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const panel = ((window as any).IRF.internal.ui as typeof ui).panel;
+	const panel = ((window as any).IRF2.internal.ui as typeof ui).panel;
 
 	let parsedMeta: ParsedMeta;
 	if (typeof info === 'string') {
@@ -404,7 +404,7 @@ function createTabForGlobal(
 		}
 	}
 
-	const container = document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
+	const container = document.createElement('irf2-' + Math.random().toString(36).slice(2, 8));
 	container.classList.add(styles['container']);
 	container.addEventListener('mousedown', (event) => {
 		if (event.button !== 1) event.stopPropagation();
@@ -414,11 +414,11 @@ function createTabForGlobal(
 	return { container };
 }
 
-content(getOrSet('window.IRF', 'ui', '{}'));
-content(getOrSet('window.IRF.ui', 'panel', '{}'));
+content(getOrSet('window.IRF2', 'ui', '{}'));
+content(getOrSet('window.IRF2.ui', 'panel', '{}'));
 content(
 	getOrSet(
-		'window.IRF.ui.panel',
+		'window.IRF2.ui.panel',
 		'createTabFor',
 		`function(i,o){return (${createTabForGlobal.toString()})(${JSON.stringify(containerStyles)},i,o)}`,
 	),
@@ -429,10 +429,10 @@ export const createTabFor: OmitStyles<typeof createTabForGlobal> = (
 	options?: { tabName?: string; className?: string; style?: string },
 ) => {
 	if (typeof info === 'string') {
-		return content(`window.IRF.ui.panel.createTabFor(\`${info}\`, ${JSON.stringify(options)});`);
+		return content(`window.IRF2.ui.panel.createTabFor(\`${info}\`, ${JSON.stringify(options)});`);
 	} else {
 		return content(
-			`window.IRF.ui.panel.createTabFor(${JSON.stringify({ script: info.script, scriptMetaStr: info.scriptMetaStr })}, ${JSON.stringify(options)});`,
+			`window.IRF2.ui.panel.createTabFor(${JSON.stringify({ script: info.script, scriptMetaStr: info.scriptMetaStr })}, ${JSON.stringify(options)});`,
 		);
 	}
 };
@@ -442,7 +442,7 @@ export const styles: {
 	slider: string;
 } = content(
 	getOrSet(
-		'window.IRF.ui.panel',
+		'window.IRF2.ui.panel',
 		'styles',
 		`${JSON.stringify(Object.fromEntries(Object.entries(containerStyles).filter(([key]) => !['container', 'empty'].includes(key))))}`,
 	),

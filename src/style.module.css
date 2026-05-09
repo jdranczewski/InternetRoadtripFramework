@@ -3,7 +3,7 @@
 	display: flex;
 	aspect-ratio: 1 / 1;
 	width: 33px;
-	top: 10px;
+	top: 100px;
 	right: 10px;
 	padding: 3px;
 	background: #000;
@@ -59,7 +59,7 @@
 
 .panel-button:hover {
 	width: 35px;
-	top: 9px;
+	top: 100px;
 	right: 9px;
 }
 

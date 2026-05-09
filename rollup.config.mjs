@@ -12,7 +12,7 @@ export default defineConfig([
 				inject: false,
 				minimize: true,
 				modules: {
-					generateScopedName: 'irf-[hash:base64:6]',
+					generateScopedName: 'irf2-[hash:base64:6]',
 				},
 			},
 			replaceValues: {
@@ -35,7 +35,7 @@ export default defineConfig([
 				inject: false,
 				minimize: true,
 				modules: {
-					generateScopedName: 'irf-[hash:base64:6]',
+					generateScopedName: 'irf2-[hash:base64:6]',
 				},
 			},
 			replaceValues: {
@@ -45,12 +45,12 @@ export default defineConfig([
 		output: {
 			format: 'iife',
 			file: `dist/index.js`,
-			name: 'IRF',
+			name: 'IRF2',
 			indent: false,
-			// const current = (void 0!==this.IRF&&this.IRF||(this.IRF={})).version;
+			// const current = (void 0!==this.IRF2&&this.IRF2||(this.IRF2={})).version;
 			// const latest = pkg.version;
 			// if (current===undefined||current.startsWith(latest + '-')||(!latest.startsWith(current + '-')&&current.localeCompare(latest, undefined, { numeric: true, sensitivity: 'case', caseFirst: 'upper' }) === -1)) run();
-			banner: `/*! ${pkg.name}@${pkg.version} | ${pkg.license} License */\nconst c=(void 0!==this.IRF&&this.IRF||(this.IRF={})).version,l="${pkg.version}";(void 0===c||c.startsWith(l+"-")||!l.startsWith(c+"-")&&-1===c.localeCompare(l,void 0,{numeric:!0,sensitivity:"case",caseFirst:"upper"}))&&`,
+			banner: `/*! ${pkg.name}@${pkg.version} | ${pkg.license} License */\nconst c=(void 0!==this.IRF2&&this.IRF2||(this.IRF2={})).version,l="${pkg.version}";(void 0===c||c.startsWith(l+"-")||!l.startsWith(c+"-")&&-1===c.localeCompare(l,void 0,{numeric:!0,sensitivity:"case",caseFirst:"upper"}))&&`,
 			extend: true,
 			esModule: false,
 		},

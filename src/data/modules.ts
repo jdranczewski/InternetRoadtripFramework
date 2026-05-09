@@ -11,7 +11,7 @@ function modulePromise(name: string, match: string, vdom: Promise<object>, prefi
 			const webpack = `${prefix}Object.values(webpackJsonp.push([[],{""(e,a,c){a.cache=c.c}},[[""]]]).cache).find(e=>${match}).exports${suffix}`;
 			if (typeof webpackJsonp === 'undefined') {
 				page(
-					`void 0===window.IRF.internal.modules&&Object.defineProperty(window.IRF.internal,'modules',{configurable:!1,enumerable:!1,writable:!1,value:{}});Object.defineProperty(window.IRF.internal.modules,'${name}',{configurable:!1,enumerable:!1,writable:!1,value:${webpack}});`,
+					`void 0===window.IRF2.internal.modules&&Object.defineProperty(window.IRF2.internal,'modules',{configurable:!1,enumerable:!1,writable:!1,value:{}});Object.defineProperty(window.IRF2.internal.modules,'${name}',{configurable:!1,enumerable:!1,writable:!1,value:${webpack}});`,
 				);
 				resolve(getFromPageWindow('IRF').internal.modules[name]);
 			} else {
@@ -30,14 +30,14 @@ const getModule = <T>(
 ): Promise<T> => {
 	return content(
 		`${getOrSet(
-			'window.IRF.modules',
+			'window.IRF2.modules',
 			name,
-			`(${modulePromise.toString()})('${name}','${match}',window.IRF.vdom.${vdom},'${prefix}','${suffix}')`,
+			`(${modulePromise.toString()})('${name}','${match}',window.IRF2.vdom.${vdom},'${prefix}','${suffix}')`,
 		)}\n${page.toString()}\n${getFromPageWindow.toString()}`,
 	);
 };
 
-content(getOrSet('window.IRF', 'modules', '{}'));
+content(getOrSet('window.IRF2', 'modules', '{}'));
 export const maplibre: Promise<typeof maplibregl> = getModule(
 	'maplibre',
 	'e?.exports?.Map&&document.querySelector(".map-container").__vue__._data.map instanceof e?.exports?.Map',
@@ -66,5 +66,5 @@ export const howler: Promise<{
 	Howl: new (options: howlerjs.HowlOptions) => howlerjs.Howl;
 	Howler: howlerjs.HowlerGlobal;
 }> = content(
-	`${getOrSet('window.IRF.modules', 'howler', `(${howlerPromise.toString()})(window.IRF.vdom.container)`)}\n${getFromPageWindow.toString()}`,
+	`${getOrSet('window.IRF2.modules', 'howler', `(${howlerPromise.toString()})(window.IRF2.vdom.container)`)}\n${getFromPageWindow.toString()}`,
 );

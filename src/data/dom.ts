@@ -48,12 +48,12 @@ function siblingExists(className: string) {
 const getDomElement = (name: string, className: string, version: string = null, check?: string) => {
 	if (version === null) {
 		return content(
-			getOrSet('window.IRF.dom', name, `(${domPromise.toString()})('${className}'${check ? `,${check}` : ''})`),
+			getOrSet('window.IRF2.dom', name, `(${domPromise.toString()})('${className}'${check ? `,${check}` : ''})`),
 		);
 	} else {
 		return content(
 			getOrSetWithOverrideVersion(
-				'window.IRF.dom',
+				'window.IRF2.dom',
 				name,
 				`(${domPromise.toString()})('${className}'${check ? `,${check}` : ''})`,
 				version,
@@ -62,7 +62,7 @@ const getDomElement = (name: string, className: string, version: string = null, 
 	}
 };
 
-content(getOrSet('window.IRF', 'dom', '{}'));
+content(getOrSet('window.IRF2', 'dom', '{}'));
 export const container: Promise<HTMLDivElement> = getDomElement('container', 'container');
 export const wheel: Promise<HTMLDivElement> = getDomElement('wheel', 'wheel-container');
 export const radio: Promise<HTMLDivElement> = getDomElement('radio', 'car-radio');

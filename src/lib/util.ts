@@ -33,9 +33,9 @@ function versionCompare(current: string, latest: string) {
 }
 export function ifExistingVersionLessThan(version: string): boolean {
 	// existingVersion < version
-	return content(`(${versionCompare.toString()})(window.IRF.version,'${version}')`);
+	return content(`(${versionCompare.toString()})(window.IRF2.version,'${version}')`);
 }
 export function getOrSetWithOverrideVersion(obj: string, prop: string, value: string, version: string): string {
 	// (existingVersion < version || obj.prop === undefined) ? (obj.prop = value) : obj.prop;
-	return `((${versionCompare.toString()})(window.IRF.version,'${version}')||void 0===${obj}.${prop})?(${obj}.${prop}=${value}):${obj}.${prop}`;
+	return `((${versionCompare.toString()})(window.IRF2.version,'${version}')||void 0===${obj}.${prop})?(${obj}.${prop}=${value}):${obj}.${prop}`;
 }
