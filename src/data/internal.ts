@@ -8,56 +8,62 @@ function initialize(irf) {
 	if (irf.internal === undefined) set(irf, 'internal', {});
 	if (irf.internal.flags === undefined) set(irf.internal, 'flags', {});
 	if (irf.internal.ui === undefined) set(irf.internal, 'ui', {});
-	if (irf.internal.ui.panel === undefined) set(irf.internal.ui, 'panel', {});
-	if (irf.internal.ui.panel.container === undefined) set(irf.internal.ui.panel, 'container', {});
+	if (irf.internal.ui.panel === undefined) {
+		console.log("No panel, making one!")
+		set(irf.internal.ui, 'panel', {});
+		if (irf.internal.ui.panel.container === undefined) set(irf.internal.ui.panel, 'container', {});
+		// UI
+		if (irf.internal.ui.globalStyles === undefined) set(irf.internal.ui, 'globalStyles', document.createElement('style'));
+		if (irf.internal.ui.moduleStyles === undefined) set(irf.internal.ui, 'moduleStyles', document.createElement('style'));
+		if (irf.internal.ui.panelButton === undefined) set(irf.internal.ui, 'panelButton', document.createElement('button'));
+		if (irf.internal.ui.panelIcon === undefined) {
+			set(irf.internal.ui, 'panelIcon', document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
+		}
+		if (irf.internal.ui.panelPath === undefined) {
+			set(irf.internal.ui, 'panelPath', document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+		}
+
+		const randomElem = () => document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
+		if (irf.internal.ui.panel.host === undefined) set(irf.internal.ui.panel, 'host', randomElem());
+		if (irf.internal.ui.panel.host.shadowRoot === null) {
+			irf.internal.ui.panel.host.attachShadow({ mode: 'open' })
+		}
+		if (irf.internal.ui.panel.shadowRoot === undefined) {
+			set(irf.internal.ui.panel, 'shadowRoot', irf.internal.ui.panel.host.shadowRoot);
+		}
+		if (irf.internal.ui.panel.root === undefined) set(irf.internal.ui.panel, 'root', irf.internal.ui.panel.host.shadowRoot);
+		if (irf.internal.ui.panel.wrapper === undefined) set(irf.internal.ui.panel, 'wrapper', randomElem());
+		if (irf.internal.ui.panel.body === undefined) set(irf.internal.ui.panel, 'body', randomElem());
+		if (irf.internal.ui.panel.styles === undefined) set(irf.internal.ui.panel, 'styles', document.createElement('style'));
+
+		if (irf.internal.ui.panel.dragging === undefined) set(irf.internal.ui.panel, 'dragging', null);
+		if (irf.internal.ui.panel.drag === undefined) set(irf.internal.ui.panel, 'drag', () => {});
+		if (irf.internal.ui.panel.show === undefined) set(irf.internal.ui.panel, 'show', () => {});
+		if (irf.internal.ui.panel.hide === undefined) set(irf.internal.ui.panel, 'hide', () => {});
+		if (irf.internal.ui.panel.createTabs === undefined) set(irf.internal.ui.panel, 'createTabs', () => {});
+		if (irf.internal.ui.panel.tabMeta === undefined) set(irf.internal.ui.panel, 'tabMeta', []);
+
+		if (irf.internal.ui.panel.container.host === undefined) set(irf.internal.ui.panel.container, 'host', randomElem());
+		if (irf.internal.ui.panel.container.shadowRoot === undefined) {
+			set(
+				irf.internal.ui.panel.container,
+				'shadowRoot',
+				irf.internal.ui.panel.container.host.attachShadow({ mode: 'open' }),
+			);
+		}
+		if (irf.internal.ui.panel.container.styles === undefined) {
+			set(irf.internal.ui.panel.container, 'styles', document.createElement('style'));
+		}
+		if (irf.internal.ui.panel.container.createContainer === undefined) {
+			set(irf.internal.ui.panel.container, 'createContainer', () => {});
+		}
+
+		if (irf.internal.ui.panel.footer === undefined) set(irf.internal.ui.panel, 'footer', randomElem());
+		if (irf.internal.ui.panel.createFooter === undefined) set(irf.internal.ui.panel, 'createFooter', () => {});
+	}
 
 	// Flags
 	if (irf.internal.flags.refreshOnStateChange === undefined) set(irf.internal.flags, 'refreshOnStateChange', false);
-
-	// UI
-	if (irf.internal.ui.globalStyles === undefined) set(irf.internal.ui, 'globalStyles', document.createElement('style'));
-	if (irf.internal.ui.moduleStyles === undefined) set(irf.internal.ui, 'moduleStyles', document.createElement('style'));
-	if (irf.internal.ui.panelButton === undefined) set(irf.internal.ui, 'panelButton', document.createElement('button'));
-	if (irf.internal.ui.panelIcon === undefined) {
-		set(irf.internal.ui, 'panelIcon', document.createElementNS('http://www.w3.org/2000/svg', 'svg'));
-	}
-	if (irf.internal.ui.panelPath === undefined) {
-		set(irf.internal.ui, 'panelPath', document.createElementNS('http://www.w3.org/2000/svg', 'path'));
-	}
-
-	const randomElem = () => document.createElement('irf-' + Math.random().toString(36).slice(2, 8));
-	if (irf.internal.ui.panel.host === undefined) set(irf.internal.ui.panel, 'host', randomElem());
-	if (irf.internal.ui.panel.shadowRoot === undefined) {
-		set(irf.internal.ui.panel, 'shadowRoot', irf.internal.ui.panel.host.attachShadow({ mode: 'open' }));
-	}
-	if (irf.internal.ui.panel.wrapper === undefined) set(irf.internal.ui.panel, 'wrapper', randomElem());
-	if (irf.internal.ui.panel.body === undefined) set(irf.internal.ui.panel, 'body', randomElem());
-	if (irf.internal.ui.panel.styles === undefined) set(irf.internal.ui.panel, 'styles', document.createElement('style'));
-
-	if (irf.internal.ui.panel.dragging === undefined) set(irf.internal.ui.panel, 'dragging', null);
-	if (irf.internal.ui.panel.drag === undefined) set(irf.internal.ui.panel, 'drag', () => {});
-	if (irf.internal.ui.panel.show === undefined) set(irf.internal.ui.panel, 'show', () => {});
-	if (irf.internal.ui.panel.hide === undefined) set(irf.internal.ui.panel, 'hide', () => {});
-	if (irf.internal.ui.panel.createTabs === undefined) set(irf.internal.ui.panel, 'createTabs', () => {});
-	if (irf.internal.ui.panel.tabMeta === undefined) set(irf.internal.ui.panel, 'tabMeta', []);
-
-	if (irf.internal.ui.panel.container.host === undefined) set(irf.internal.ui.panel.container, 'host', randomElem());
-	if (irf.internal.ui.panel.container.shadowRoot === undefined) {
-		set(
-			irf.internal.ui.panel.container,
-			'shadowRoot',
-			irf.internal.ui.panel.container.host.attachShadow({ mode: 'open' }),
-		);
-	}
-	if (irf.internal.ui.panel.container.styles === undefined) {
-		set(irf.internal.ui.panel.container, 'styles', document.createElement('style'));
-	}
-	if (irf.internal.ui.panel.container.createContainer === undefined) {
-		set(irf.internal.ui.panel.container, 'createContainer', () => {});
-	}
-
-	if (irf.internal.ui.panel.footer === undefined) set(irf.internal.ui.panel, 'footer', randomElem());
-	if (irf.internal.ui.panel.createFooter === undefined) set(irf.internal.ui.panel, 'createFooter', () => {});
 }
 
 content(`(${initialize.toString()})(${getOrSet('window', 'IRF', '{}')});`);
@@ -68,7 +74,7 @@ export const flags = {
 	},
 	set refreshOnStateChange(value: boolean) {
 		content(
-			`Object.defineProperty(window.IRF.internal.flags,'refreshOnStateChange',{configurable:!0,enumerable:!1,writable:!1,value:${value}});`,
+			`Object.defineProperty(window.IRF.internal.flags,'refreshOnStateChange',{configurable:!0,enumerable:!0,writable:!1,value:${value}});`,
 		);
 	},
 };
